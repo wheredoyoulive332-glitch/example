@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071a35">
+  <title>VLVT STUDIO — Match Center</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">V</span><span><b>VLVT STUDIO</b><small>FREE FIRE MATCH CENTER</small></span></a>
+    <div class="top-actions"><span class="live-dot"></span><span id="connectionLabel">DEMO DATA</span><button class="btn btn-ghost" id="themeHint" type="button">SEASON · CUSTOM</button></div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div><p class="eyebrow">COMPETITIVE MATCH MANAGEMENT</p><h1>MATCH <span>CENTER</span></h1><p class="hero-copy">Hệ thống tổng hợp kết quả và bảng xếp hạng giải đấu Free Fire.</p></div>
+      <div class="hero-stat"><small>TOURNAMENT CONTROL</small><strong>VLVT<span> / STUDIO</span></strong><i>TRACK · ANALYZE · RANK</i></div>
+    </section>
+    <section class="panel search-panel">
+      <div class="section-head"><div><p class="eyebrow">01 / DATA SOURCE</p><h2>Tra cứu trận đấu</h2></div><span class="tag" id="modeTag">DEMO MODE</span></div>
+      <form id="lookupForm" class="lookup-grid">
+        <label class="field"><span>UID THÀNH VIÊN ĐẠI DIỆN</span><input id="accountId" inputmode="numeric" placeholder="Nhập UID người chơi..." autocomplete="off"></label>
+        <label class="field"><span>KHUNG GIỜ THI ĐẤU</span><select id="slot"><option value="slot1">Slot 1 · 09:00–11:00</option><option value="slot2">Slot 2 · 13:00–15:00</option><option value="slot3">Slot 3 · 19:00–21:00</option><option value="custom">Tùy chỉnh thời gian</option></select></label>
+        <button class="btn btn-primary" type="submit" id="lookupBtn">TÌM TRẬN & TỔNG HỢP <span>↗</span></button>
+      </form>
+      <div class="custom-time hidden" id="customTime"><label class="field"><span>BẮT ĐẦU</span><input id="startTime" type="datetime-local"></label><label class="field"><span>KẾT THÚC</span><input id="endTime" type="datetime-local"></label></div>
+      <div class="toolbar"><button class="btn btn-secondary" id="demoBtn" type="button">▶ XEM DEMO 12 ĐỘI · 4 GAME</button><button class="btn btn-ghost" id="jsonToggle" type="button">＋ NHẬP JSON THỦ CÔNG</button><button class="btn btn-ghost" id="downloadJson" type="button">↓ TẢI JSON</button></div>
+      <div class="json-entry hidden" id="jsonEntry"><textarea id="jsonInput" spellcheck="false" placeholder="Dán JSON kết quả trận đấu vào đây..."></textarea><div class="toolbar"><button class="btn btn-primary" id="importJson" type="button">NHẬP DỮ LIỆU</button><span class="muted">Hỗ trợ data.results[].match.ranks[]</span></div></div>
+      <div class="notice" id="status" role="status">Sẵn sàng. Bạn có thể xem dữ liệu DEMO hoặc nhập JSON kết quả.</div>
+    </section>
+    <section class="stats-grid">
+      <article class="stat-card"><small>TỔNG ĐỘI</small><strong id="teamCount">12</strong><span>TEAMS</span></article>
+      <article class="stat-card"><small>SỐ GAME</small><strong id="gameCount">4</strong><span>GAMES PLAYED</span></article>
+      <article class="stat-card"><small>TỔNG ELIMS</small><strong id="killCount">0</strong><span>ELIMINATIONS</span></article>
+      <article class="stat-card highlight"><small>ĐỘI DẪN ĐẦU</small><strong class="leader-name" id="leaderName">—</strong><span id="leaderPts">0 POINTS</span></article>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">02 / OVERALL STANDINGS</p><h2>Bảng xếp hạng tổng</h2></div><div class="toolbar compact"><button class="btn btn-ghost" id="exportCsv" type="button">↓ CSV</button><button class="btn btn-primary" id="exportPng" type="button">↓ XUẤT PNG</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>ĐỘI / ĐẠI DIỆN</th><th>ELIMS</th><th>BOOYAH</th><th>PTS</th><th>TRẬN</th></tr></thead><tbody id="leaderboard"><tr><td colspan="6" class="empty">Chưa có dữ liệu.</td></tr></tbody></table></div>
+      <p class="footnote">* Điểm được tổng hợp từ trường score/pts/points của dữ liệu đầu vào. Chế độ DEMO sử dụng điểm minh họa.</p>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">03 / MATCH BREAKDOWN</p><h2>Chi tiết từng game</h2></div><label class="select-inline">CHỌN GAME <select id="gameSelect"><option value="all">Tất cả game</option></select></label></div>
+      <div class="table-wrap"><table><thead><tr><th>HẠNG</th><th>ĐỘI</th><th>ELIMS</th><th>BOOYAH</th><th>PTS</th></tr></thead><tbody id="gameTable"><tr><td colspan="5" class="empty">Chưa có dữ liệu.</td></tr></tbody></table></div>
+    </section>
+    <footer><span>VLVT STUDIO © 2026</span><span>COMMUNITY TOURNAMENT TOOL · NOT AFFILIATED WITH GARENA</span></footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body></html>
